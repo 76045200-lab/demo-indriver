@@ -1,0 +1,175 @@
+<!DOCTYPE html>
+<html lang="es">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
+<title>Demo InDriver: propuesta de diseño</title>
+<link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
+<style>
+:root{--bg:#EEF1E6;--ink:#161B14;--mute:#5B6455;--line:#D5DAC8;--lime:#B7E81F;--panel:#fff}
+@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10140E;--ink:#EDF2E3;--mute:#A3AD98;--panel:#1A2017;--line:#2C3527}}
+:root[data-theme="dark"]{--bg:#10140E;--ink:#EDF2E3;--mute:#A3AD98;--panel:#1A2017;--line:#2C3527}
+*{box-sizing:border-box}html,body{margin:0}
+body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+@media(min-width:860px){.wrap{grid-template-columns:372px minmax(0,1fr);align-items:start}}
+h1{font-size:1.5rem;margin:0 0 4px;font-weight:800}.sub{color:var(--mute);margin:0 0 16px}
+.phone{width:100%;max-width:372px;height:min(710px,calc(100dvh - 40px));min-height:560px;margin:0 auto;border:10px solid #161B14;border-radius:38px;background:#fff;color:#161B14;position:relative;overflow:hidden;display:flex;flex-direction:column}
+.map{flex:0 0 38%;min-height:190px;background:#E4EBD6;position:relative;overflow:hidden}
+.map svg{width:100%;height:100%;display:block}
+.mapchip{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:5px 11px;font:800 .74rem Manrope,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25)}
+.sheet{flex:1;padding:16px 16px 0;display:flex;flex-direction:column;gap:8px;overflow:auto;background:#fff;margin-top:-16px;border-radius:20px 20px 0 0;position:relative}
+.foot{position:sticky;bottom:0;background:#fff;padding:8px 0 14px;margin-top:auto;display:flex;flex-direction:column;gap:8px;flex:none}
+.sheet h2{margin:0;font-size:1.05rem;font-weight:800}
+.fld{display:flex;align-items:center;gap:10px;border:1.5px solid #D5DAC8;border-radius:12px;padding:7px 12px;font-size:.92rem;background:#F7F9F2}
+.fld input{border:0;background:transparent;font:600 .92rem Manrope,sans-serif;flex:1;min-width:0;outline:0;color:#161B14}
+.dot{width:10px;height:10px;border-radius:50%;flex:none}
+.loc{border:0;background:none;color:#2F5D0B;font:800 .78rem Manrope,sans-serif;cursor:pointer;padding:6px;min-height:36px;text-align:right;max-width:96px}
+.sug{border:1.5px solid #D5DAC8;border-radius:12px;overflow:hidden}
+.sug button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font:600 .9rem Manrope,sans-serif;cursor:pointer;min-height:42px;color:#161B14;border-bottom:1px solid #EEF1E6}
+.offer{display:flex;align-items:center;justify-content:space-between;border:2px solid #161B14;border-radius:14px;padding:6px 10px}
+.offer b{font-size:1.65rem;font-weight:800}
+.step{width:44px;height:44px;border-radius:50%;border:0;background:#EAF0DA;font:800 1.4rem Manrope,sans-serif;cursor:pointer;color:#161B14}
+.quick{display:flex;gap:8px}
+.chip{flex:1;border:1.5px solid #D5DAC8;background:#fff;border-radius:999px;padding:8px 0;font:600 .82rem Manrope,sans-serif;cursor:pointer;color:#161B14}
+.pay{display:flex;gap:8px}.pay button{flex:1;padding:9px;border-radius:10px;border:1.5px solid #D5DAC8;background:#fff;font:600 .85rem Manrope,sans-serif;cursor:pointer;color:#161B14}.pay button.on{border-color:#161B14;background:#EAF0DA}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--lime);color:#161B14;font:800 1rem Manrope,sans-serif;cursor:pointer;width:100%;flex:none}
+.btn.sec{background:#fff;border:1.5px solid #161B14}.btn.danger{background:#fff;color:#C0392B;border:1.5px solid #C0392B}.btn.sm{min-height:40px;width:auto;padding:0 14px;font-size:.85rem}
+.drv{display:flex;align-items:center;gap:10px;border:1.5px solid #D5DAC8;border-radius:14px;padding:9px;animation:in .35s ease both}
+@keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
+.av{width:42px;height:42px;border-radius:50%;background:#2F5D0B;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
+.drv .i{flex:1;min-width:0;font-size:.82rem;color:#5B6455}.drv .i b{display:block;color:#161B14;font-size:.92rem}.price{font-weight:800;font-size:1.05rem}
+.bar{height:8px;border-radius:99px;background:#E4EBD6;overflow:hidden;flex:none}.bar i{display:block;height:100%;width:0;background:#2F5D0B}
+.bar.go i{animation:fill 2.2s linear forwards}@keyframes fill{to{width:100%}}
+.muted{color:#5B6455;font-size:.85rem;margin:0}
+.stars{display:flex;gap:6px;justify-content:center}.stars button{border:0;background:none;font-size:2.1rem;cursor:pointer;color:#C9CFBC;min-width:44px;min-height:44px}.stars button.on{color:#E8B400}
+button:focus-visible,input:focus-visible{outline:3px solid #2F5D0B;outline-offset:2px}
+.notes{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.notes h2{margin:0 0 4px;font-size:1.15rem}.notes ul{padding-left:18px;margin:10px 0 0}.notes li{margin:7px 0}
+.tag{display:inline-block;font-weight:800;font-size:.78rem;background:var(--lime);color:#161B14;border-radius:6px;padding:2px 8px;margin-right:6px}
+.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav button,.tools button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .85rem Manrope,sans-serif;cursor:pointer;min-height:40px}
+.nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+@media(max-width:560px){.wrap{padding:0 0 32px;gap:16px}.phone{border:0;border-radius:0;height:auto;min-height:calc(100dvh - 10px);max-width:none}.wrap>div:last-child{padding:0 16px}}
+body.web .wrap{grid-template-columns:minmax(0,1fr)}
+body.web .phone{max-width:900px;height:min(560px,calc(100dvh - 40px));min-height:480px;flex-direction:row;border-radius:18px;border-width:8px}
+body.web .map{flex:1;height:auto}body.web .sheet{flex:none;width:360px;margin-top:0;border-radius:0}
+@media(max-width:700px){body.web .phone{flex-direction:column;height:auto}body.web .sheet{width:auto}body.web .map{flex:none;height:230px}}
+@media(prefers-reduced-motion:reduce){.drv,.bar.go i{animation:none!important}}
+</style>
+</head>
+<body>
+<div class="wrap">
+  <div><div class="phone" id="phone" aria-label="Simulación de la app"></div></div>
+  <div>
+    <h1>Así se vería la app</h1>
+    <p class="sub">Demo interactiva del caso InDriver. Toca la pantalla del teléfono para recorrer el viaje; a la derecha se explica qué principio de diseño se aplica en cada paso.</p>
+    <div class="notes" id="notes" aria-live="polite"></div>
+    <div class="nav" id="nav" role="group" aria-label="Ir a una pantalla"></div>
+    <div class="tools"><button id="theme">Cambiar a modo oscuro</button><button id="view">Ver como web (computadora)</button></div>
+  </div>
+</div>
+<script>
+const $=s=>document.querySelector(s);
+const XS=[20,70,130,190,245,300,350],YS=[20,70,120,170,225];
+const PLACES={'Plaza de Armas':[70,170],'Mercado San Pedro':[190,170],'Terminal Terrestre':[300,170],'Saqsaywamán':[70,70],'Universidad Continental':[190,70],'Aeropuerto Velasco Astete':[300,70],'Mi ubicación actual':[70,170]};
+const pt=n=>PLACES[n]||[70,170];
+const S={screen:'pedir',offer:12,pay:'Efectivo',rating:0,t:null,from:'Plaza de Armas',to:'Aeropuerto Velasco Astete',ed:null,q:'',geo:'',d:0,drv:null};
+const drivers=[['Carlos R.','4.9','Toyota Yaris · ABC-123',3,0],['Luis M.','4.8','Kia Picanto · XYZ-456',5,1],['Rosa Q.','5.0','Hyundai i10 · QWE-789',2,2]];
+const COL=['#B7E81F','#FFFFFF','#F2B01E','#161B14','#B7E81F','#FFFFFF'];
+const CARS=[[70,120,1,0],[190,70,0,1],[245,170,-1,0],[130,20,0,1],[300,225,-1,0],[20,120,1,0]].map(([x,y,dx,dy],i)=>({x,y,dx,dy,v:15+Math.random()*9,col:COL[i]}));
+const esc=s=>s.replace(/"/g,'&quot;').replace(/</g,'&lt;');
+/* ---- movimiento de carritos por las calles ---- */
+function turn(c){const r=Math.random();if(r<.6)return;const h=!!c.dx,g=h?YS:XS,cur=h?c.y:c.x,up=r<.8?1:-1;if(up>0?cur>=g[g.length-1]:cur<=g[0])return;if(h){c.dy=up;c.dx=0}else{c.dx=up;c.dy=0}}
+function step(c,dt){let d=c.v*dt,n=0;while(d>0&&n++<20){const ax=c.dx?'x':'y',dir=c.dx||c.dy,g=ax==='x'?XS:YS,cur=c[ax];
+ const nx=dir>0?g.find(v=>v>cur+1e-6):[...g].reverse().find(v=>v<cur-1e-6);
+ if(nx===undefined){c.dx=-c.dx;c.dy=-c.dy;continue}
+ const dist=Math.abs(nx-cur);if(d<dist){c[ax]+=dir*d;d=0}else{c[ax]=nx;d-=dist;turn(c)}}}
+function put(id,x,y,ang){const e=$('#car'+id);if(e){e.setAttribute('transform','translate('+x+' '+y+')');e.firstChild.setAttribute('transform','rotate('+ang+')')}}
+const ang=c=>Math.atan2(c.dy,c.dx)*180/Math.PI;
+function along(p,t){const L=[];let T=0;for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(l);T+=l}
+ let k=t*T;for(let i=0;i<L.length;i++){if(L[i]>0&&(k<=L[i]||i===L.length-1)){const f=Math.min(1,k/L[i]),a=p[i],b=p[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI]}k-=L[i]}return[p[p.length-1][0],p[p.length-1][1],0]}
+const leg1=()=>{const o=pt(S.from);return[[350,225],[o[0],225],o]};
+const leg2=()=>{const o=pt(S.from),d=pt(S.to);return[o,[d[0],o[1]],d]};
+function advance(dt){const D=S.drv;if(!D||S.screen!=='viaje')return;
+ if(D.t<1)D.t=Math.min(1,D.t+dt/D.T);else if(D.phase===1){D.phase=2;D.t=0;D.T=14;D.pts=leg2()}
+ const p=along(D.pts,D.t);put(D.i,p[0],p[1],p[2]);
+ const dr=drivers[D.i],m=Math.max(1,Math.ceil((1-D.t)*dr[3])),e=$('#eta'),sb=$('#sub'),pb=$('#pb');
+ if(e)e.textContent=D.phase===1?(D.t>.92?dr[0]+' está llegando':dr[0]+' llega en '+m+' min'):(D.t>=1?'Llegaste a tu destino':'En viaje · llegas en '+m+' min');
+ if(sb)sb.textContent=D.phase===1?'El conductor va hacia tu ubicación':(D.t>=1?'Toca “Llegué a mi destino” para calificar':'Rumbo a '+S.to);
+ if(pb)pb.style.width=((D.phase===1?D.t*.5:.5+D.t*.5)*100)+'%'}
+let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
+ CARS.forEach((c,i)=>{if(S.drv&&S.screen==='viaje'&&S.drv.i===i)return;step(c,dt);put(i,c.x,c.y,ang(c))});advance(dt);requestAnimationFrame(tick)}
+/* ---- mapa ---- */
+const roadsD=XS.map(x=>'M'+x+' -300V600').join('')+YS.map(y=>'M-400 '+y+'H800').join('');
+const parks='<g fill="#CFE3B0"><rect x="78" y="78" width="44" height="34" rx="6"/><rect x="198" y="128" width="40" height="34" rx="6"/><rect x="252" y="28" width="40" height="34" rx="6"/><rect x="28" y="178" width="34" height="38" rx="6"/></g>';
+function routeSvg(dashed){const o=pt(S.from),d=pt(S.to);return `<path d="M${o[0]} ${o[1]}H${d[0]}V${d[1]}" stroke="#161B14" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"${dashed?' stroke-dasharray="2 9"':''}/><circle cx="${o[0]}" cy="${o[1]}" r="8" fill="#B7E81F" stroke="#161B14" stroke-width="3"/><rect x="${d[0]-8}" y="${d[1]-8}" width="16" height="16" fill="#161B14"/>`}
+const ring=(o,r,dur,b)=>`<circle cx="${o[0]}" cy="${o[1]}" r="6" fill="none" stroke="#2F5D0B" stroke-width="2"><animate attributeName="r" from="6" to="${r}" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+function carSvg(i,tag){const c=CARS[i];return `<g id="car${i}"><g transform="scale(1.5)"><rect x="-8" y="-4.3" width="16" height="8.6" rx="2.8" fill="${c.col}" stroke="#161B14" stroke-width="1.1"/><rect x="-1" y="-3.1" width="5.5" height="6.2" rx="1.2" fill="#161B14" opacity=".35"/><rect x="6.2" y="-3.2" width="1.4" height="1.5" fill="#fff"/><rect x="6.2" y="1.7" width="1.4" height="1.5" fill="#fff"/></g>${tag?`<text y="-12" text-anchor="middle" font-size="8" font-weight="800" fill="#161B14" stroke="#fff" stroke-width="2.4" paint-order="stroke">${tag}</text>`:''}</g>`}
+function mapHtml(mode){const o=pt(S.from);let s=`<svg viewBox="0 0 372 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${roadsD}" stroke="#fff" stroke-width="11" fill="none"/>${parks}`;
+ if(mode!=='fin')s+=routeSvg(mode==='pedir');
+ if(mode==='viaje')s+=`<path d="${leg1().map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('')}" stroke="#2F5D0B" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>`;
+ if(mode==='pedir')s+=ring(o,26,2.4,0);
+ if(mode==='buscando')s+=ring(o,110,2.2,0)+ring(o,110,2.2,1.1);
+ CARS.forEach((c,i)=>{s+=carSvg(i,mode==='ofertas'&&i<3?drivers[i][0].split(' ')[0]:'')});
+ s+='</svg>';
+ const chip=mode==='pedir'||mode==='buscando'?'<span class="mapchip">● 6 conductores cerca</span>':mode==='ofertas'?'<span class="mapchip">● Respondieron 3 conductores</span>':'';
+ return `<div class="map">${s}${chip}</div>`}
+/* ---- campos con búsqueda ---- */
+function fields(){const row=(k,dot,ph)=>`<div class="fld"><span class="dot" style="${dot}"></span><input id="in-${k}" data-f="${k}" value="${esc(S.ed===k?S.q:S[k])}" placeholder="${ph}" aria-label="${ph}" autocomplete="off">${k==='from'?'<button class="loc" data-a="geo">Usar mi ubicación</button>':''}</div>`;
+ const sug=()=>{const l=Object.keys(PLACES).filter(n=>n!=='Mi ubicación actual'&&n.toLowerCase().includes(S.q.toLowerCase()));return `<div class="sug">${l.length?l.map(n=>`<button data-a="pick" data-v="${n}">${n}</button>`).join(''):'<button disabled>Sin resultados. Prueba con otro nombre.</button>'}</div>`};
+ return row('from','background:#B7E81F;border:2px solid #161B14','¿Desde dónde sales?')+(S.ed==='from'?sug():'')+row('to','background:#161B14','¿A dónde vas?')+(S.ed==='to'?sug():'')+(S.geo?`<p class="muted">${S.geo}</p>`:'')}
+/* ---- pantallas ---- */
+const NOTES={
+pedir:['Solicitar viaje',[['Jerarquía','La oferta es lo más grande de la pantalla: es la decisión clave del pasajero.'],['Visibilidad del estado','Los carritos se mueven en el mapa: el pasajero ve que hay conductores cerca.'],['Reconocer antes que recordar','Montos rápidos (+1, +2) y búsqueda de lugares que autocompleta.'],['Zona del pulgar','El botón principal va abajo, donde llega una sola mano.']]],
+buscando:['Buscando conductores',[['Visibilidad del estado','El radar y la barra muestran que el sistema está trabajando.'],['Control del usuario','Puede cancelar la búsqueda en cualquier momento.']]],
+ofertas:['Ofertas de conductores',[['Proximidad','Nombre, calificación, auto, tiempo y precio van juntos en una tarjeta.'],['Contraste','“Aceptar” es verde sólido; lo demás tiene poco peso visual.'],['Relación mapa y lista','Los nombres sobre los carritos conectan cada oferta con su conductor.']]],
+viaje:['Viaje en curso',[['Visibilidad del estado','El carrito del conductor se acerca por la ruta y el tiempo baja solo.'],['Color con significado','Verde para progreso; rojo solo para cancelar y separado.'],['Prevención de errores','Cancelar pide confirmar antes de actuar.']]],
+fin:['Calificación',[['Retroalimentación','Cierra el ciclo: el pasajero califica y la app confirma que terminó.'],['Consistencia','Mismos botones, colores y tipografía que en todas las pantallas.']]]};
+const ORDER=['pedir','buscando','ofertas','viaje','fin'];
+function go(s){clearTimeout(S.t);S.screen=s;render()}
+function render(){const p=$('#phone'),s=S.screen;let h='';
+ if(s==='pedir')h=mapHtml('pedir')+`<div class="sheet"><h2>Pide tu viaje</h2>${fields()}
+ <div class="offer"><button class="step" data-a="minus" aria-label="Bajar oferta">−</button><div style="text-align:center"><span class="muted">Tu oferta</span><br><b>S/ ${S.offer.toFixed(2)}</b></div><button class="step" data-a="plus" aria-label="Subir oferta">+</button></div>
+ <div class="quick"><button class="chip" data-a="add1">+ S/ 1</button><button class="chip" data-a="add2">+ S/ 2</button><button class="chip" data-a="low">Probar oferta baja</button></div>
+ <div class="pay"><button class="${S.pay==='Efectivo'?'on':''}" data-a="pay" data-v="Efectivo">Efectivo</button><button class="${S.pay==='En línea'?'on':''}" data-a="pay" data-v="En línea">En línea</button></div>
+ <div class="foot"><button class="btn" data-a="find">Buscar conductor</button></div></div>`;
+ if(s==='buscando')h=mapHtml('buscando')+`<div class="sheet"><h2>Buscando conductores…</h2><p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} ya llegó a los conductores cercanos.</p><div class="bar go"><i></i></div><div class="foot"><button class="btn sec" data-a="back">Cancelar búsqueda</button></div></div>`;
+ if(s==='ofertas'){const ok=S.offer>=8;h=mapHtml('ofertas')+`<div class="sheet"><h2>${ok?'3 conductores respondieron':'Sin respuestas todavía'}</h2>`+(ok?drivers.map((d,i)=>`<div class="drv" style="animation-delay:${i*.25}s"><div class="av">${d[0][0]}</div><div class="i"><b>${d[0]} · ${d[1]} ★</b>${d[2]}<br>llega en ${d[3]} min</div><div class="price">S/ ${(S.offer+d[4]).toFixed(0)}</div><button class="btn sm" data-a="accept" data-i="${i}">Aceptar</button></div>`).join(''):`<p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} es baja para esta ruta. Sube la oferta para recibir respuestas más rápido.</p><button class="btn" data-a="raise">Subir a S/ 12.00</button>`)+`<div class="foot"><button class="btn sec" data-a="back">Cambiar mi oferta</button></div></div>`}
+ if(s==='viaje'){const d=drivers[S.d];h=mapHtml('viaje')+`<div class="sheet"><h2 id="eta">${d[0]} llega en ${d[3]} min</h2><p class="muted" id="sub">El conductor va hacia tu ubicación</p>
+ <div class="drv" style="animation:none"><div class="av">${d[0][0]}</div><div class="i"><b>${d[0]} · ${d[1]} ★</b>${d[2]}</div><div class="price">S/ ${(S.offer+d[4]).toFixed(0)}</div></div>
+ <p class="muted">Pago: ${S.pay} · ${S.from} a ${S.to}</p><div class="bar"><i id="pb"></i></div>
+ <div class="foot"><button class="btn" data-a="done">Llegué a mi destino</button><button class="btn danger" data-a="cancel">Cancelar viaje</button></div></div>`}
+ if(s==='fin')h=mapHtml('fin')+`<div class="sheet" style="text-align:center"><h2>Viaje terminado</h2><p class="muted">¿Cómo estuvo tu viaje con ${drivers[S.d][0]}?</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" class="${n<=S.rating?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</div><p class="muted">${S.rating?'Gracias por calificar.':'Toca una estrella.'}</p><div class="foot"><button class="btn" data-a="restart">Pedir otro viaje</button></div></div>`;
+ p.innerHTML=h;CARS.forEach((c,i)=>put(i,c.x,c.y,ang(c)));
+ if(s==='buscando')S.t=setTimeout(()=>go('ofertas'),2400);
+ notes()}
+function notes(){const n=NOTES[S.screen];
+ $('#notes').innerHTML=`<h2>${n[0]}</h2><p class="sub" style="margin:0">Principios aplicados en esta pantalla</p><ul>${n[1].map(x=>`<li><span class="tag">${x[0]}</span>${x[1]}</li>`).join('')}</ul>`;
+ $('#nav').innerHTML=ORDER.map(k=>`<button class="${k===S.screen?'on':''}" data-go="${k}">${NOTES[k][0]}</button>`).join('')}
+document.addEventListener('click',e=>{
+ const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='viaje'&&!S.drv)S.drv={i:S.d,phase:1,t:0,T:12+2*S.d,pts:leg1()};go(g.dataset.go);return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ if(a==='minus'){S.offer=Math.max(3,S.offer-1);render()}
+ else if(a==='plus'||a==='add1'){S.offer=Math.min(40,S.offer+1);render()}
+ else if(a==='add2'){S.offer=Math.min(40,S.offer+2);render()}
+ else if(a==='low'){S.offer=5;render()}
+ else if(a==='pay'){S.pay=b.dataset.v;render()}
+ else if(a==='find'){S.ed=null;go('buscando')}
+ else if(a==='pick'){S[S.ed]=b.dataset.v;S.ed=null;S.q='';render()}
+ else if(a==='geo'){S.geo='Buscando tu ubicación…';render();
+  const fb=m=>{S.from='Plaza de Armas';S.ed=null;S.geo=m;render()};
+  if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{S.from='Mi ubicación actual';S.ed=null;S.geo='Ubicación detectada ('+p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4)+'). Se muestra sobre el mapa de ejemplo.';render()},()=>fb('No se pudo acceder a tu ubicación. Se usa Plaza de Armas como ejemplo.'),{timeout:6000});else fb('Este dispositivo no permite ubicación. Se usa Plaza de Armas.')}
+ else if(a==='back')go('pedir');
+ else if(a==='raise'){S.offer=12;go('buscando')}
+ else if(a==='accept'){S.d=+b.dataset.i;S.drv={i:S.d,phase:1,t:0,T:12+2*S.d,pts:leg1()};go('viaje')}
+ else if(a==='cancel'){if(!S.cc){S.cc=1;b.textContent='Toca otra vez para confirmar';setTimeout(()=>{S.cc=0;if(b.isConnected)b.textContent='Cancelar viaje'},3000)}else{S.cc=0;S.drv=null;go('pedir')}}
+ else if(a==='done'){S.drv=null;go('fin')}
+ else if(a==='star'){S.rating=+b.dataset.v;render()}
+ else if(a==='restart'){S.rating=0;S.drv=null;go('pedir')}});
+document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k)return;S.ed=k;S.q=e.target.value;render();const i=$('#in-'+k);i.focus();i.setSelectionRange(i.value.length,i.value.length)});
+document.addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||S.ed===k)return;S.ed=k;S.q='';render();$('#in-'+k).focus()});
+$('#view').onclick=()=>{const w=document.body.classList.toggle('web');$('#view').textContent=w?'Ver como celular':'Ver como web (computadora)'};
+$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#10140E';r.dataset.theme=d?'light':'dark';$('#theme').textContent=d?'Cambiar a modo oscuro':'Cambiar a modo claro'};
+render();requestAnimationFrame(tick);
+</script>
+</body>
+</html>
