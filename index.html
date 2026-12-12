@@ -3,68 +3,90 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1, viewport-fit=cover">
-<title>Demo InDriver: propuesta de diseño</title>
+<title>Demo InDriver v2: propuesta de diseño</title>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Manrope:wght@400;600;800&display=swap">
 <style>
-:root{--bg:#EEF1E6;--ink:#161B14;--mute:#5B6455;--line:#D5DAC8;--lime:#B7E81F;--panel:#fff}
-@media (prefers-color-scheme:dark){:root:not([data-theme="light"]){--bg:#10140E;--ink:#EDF2E3;--mute:#A3AD98;--panel:#1A2017;--line:#2C3527}}
-:root[data-theme="dark"]{--bg:#10140E;--ink:#EDF2E3;--mute:#A3AD98;--panel:#1A2017;--line:#2C3527}
+:root{--bg:#060607;--s1:#111113;--s2:#18181B;--s3:#232327;--line:#2A2A2F;--tx:#F4F4F5;--mute:#A1A1AA;--lime:#B7E81F;--red:#FF6B5E;--amb:#F2B01E}
 *{box-sizing:border-box}html,body{margin:0}
-body{background:var(--bg);color:var(--ink);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
-.wrap{max-width:1000px;margin:0 auto;padding:20px 16px;display:grid;gap:26px;grid-template-columns:minmax(0,1fr)}
+body{background:radial-gradient(1200px 700px at 30% -10%,#17181b 0%,var(--bg) 60%);background-color:var(--bg);color:var(--tx);font-family:Manrope,system-ui,-apple-system,"Segoe UI",Roboto,sans-serif;line-height:1.45;min-height:100vh;padding:env(safe-area-inset-top,0px) 0 env(safe-area-inset-bottom,0px)}
+.wrap{max-width:1000px;margin:0 auto;padding:20px 16px;display:grid;gap:28px;grid-template-columns:minmax(0,1fr)}
 @media(min-width:860px){.wrap{grid-template-columns:372px minmax(0,1fr);align-items:start}}
-h1{font-size:1.5rem;margin:0 0 4px;font-weight:800}.sub{color:var(--mute);margin:0 0 16px}
-.phone{width:100%;max-width:372px;height:min(710px,calc(100dvh - 40px));min-height:560px;margin:0 auto;border:10px solid #161B14;border-radius:38px;background:#fff;color:#161B14;position:relative;overflow:hidden;display:flex;flex-direction:column}
-.map{flex:0 0 38%;min-height:190px;background:#E4EBD6;position:relative;overflow:hidden}
+h1{font-size:1.55rem;margin:0 0 4px;font-weight:800;letter-spacing:-.01em}.sub{color:var(--mute);margin:0 0 16px}
+.phone{width:100%;max-width:372px;height:min(720px,calc(100dvh - 40px));min-height:560px;margin:0 auto;border:10px solid #1C1C1F;border-radius:40px;background:var(--s1);color:var(--tx);position:relative;overflow:hidden;display:flex;flex-direction:column;box-shadow:0 0 0 1px #3A3A40,0 30px 80px rgba(0,0,0,.75)}
+.map{flex:0 0 31%;min-height:150px;background:#0F1012;position:relative;overflow:hidden}
+.map{flex-basis:31%;min-height:150px}.sheet{gap:6px;padding-top:12px}.sheet.pedir>h2{display:none}.tab{min-height:48px}.foot{gap:6px}.offer b{font-size:1.5rem}
 .map svg{width:100%;height:100%;display:block}
-.mapchip{position:absolute;left:10px;top:10px;background:#fff;border-radius:999px;padding:5px 11px;font:800 .74rem Manrope,sans-serif;box-shadow:0 1px 5px rgba(0,0,0,.25)}
-.sheet{flex:1;padding:16px 16px 0;display:flex;flex-direction:column;gap:8px;overflow:auto;background:#fff;margin-top:-16px;border-radius:20px 20px 0 0;position:relative}
-.foot{position:sticky;bottom:0;background:#fff;padding:8px 0 14px;margin-top:auto;display:flex;flex-direction:column;gap:8px;flex:none}
-.sheet h2{margin:0;font-size:1.05rem;font-weight:800}
-.fld{display:flex;align-items:center;gap:10px;border:1.5px solid #D5DAC8;border-radius:12px;padding:7px 12px;font-size:.92rem;background:#F7F9F2}
-.fld input{border:0;background:transparent;font:600 .92rem Manrope,sans-serif;flex:1;min-width:0;outline:0;color:#161B14}
+.mapchip{position:absolute;left:10px;top:10px;background:rgba(10,10,11,.82);border:1px solid var(--line);border-radius:999px;padding:5px 11px;font:800 .74rem Manrope,sans-serif;color:var(--tx);backdrop-filter:blur(6px)}
+.sheet{flex:1;padding:16px 16px 0;display:flex;flex-direction:column;gap:8px;overflow:auto;background:var(--s1);margin-top:-14px;border-radius:22px 22px 0 0;position:relative;border-top:1px solid var(--line)}
+.page{flex:1;padding:20px 16px 0;display:flex;flex-direction:column;gap:10px;overflow:auto;background:var(--s1)}
+h2{margin:0;font-size:1.1rem;font-weight:800;letter-spacing:-.01em}
+.muted{color:var(--mute);font-size:.85rem;margin:0}
+.warn{color:var(--amb);font-size:.82rem;margin:0;font-weight:600}
+.foot{position:sticky;bottom:0;background:var(--s1);padding:8px 0 0;margin-top:auto;display:flex;flex-direction:column;gap:8px;flex:none}
+.fld{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:14px;padding:5px 8px 5px 12px;background:var(--s2);min-height:48px}
+.fld input{border:0;background:transparent;font:600 .93rem Manrope,sans-serif;flex:1;min-width:0;outline:0;color:var(--tx)}
+.fld input::placeholder{color:#6F6F78}
 .dot{width:10px;height:10px;border-radius:50%;flex:none}
-.loc{border:0;background:none;color:#2F5D0B;font:800 .78rem Manrope,sans-serif;cursor:pointer;padding:6px;min-height:36px;text-align:right;max-width:96px}
-.sug{border:1.5px solid #D5DAC8;border-radius:12px;overflow:hidden}
-.sug button{display:block;width:100%;text-align:left;border:0;background:#fff;padding:10px 12px;font:600 .9rem Manrope,sans-serif;cursor:pointer;min-height:42px;color:#161B14;border-bottom:1px solid #EEF1E6}
-.offer{display:flex;align-items:center;justify-content:space-between;border:2px solid #161B14;border-radius:14px;padding:6px 10px}
-.offer b{font-size:1.65rem;font-weight:800}
-.step{width:44px;height:44px;border-radius:50%;border:0;background:#EAF0DA;font:800 1.4rem Manrope,sans-serif;cursor:pointer;color:#161B14}
-.quick{display:flex;gap:8px}
-.chip{flex:1;border:1.5px solid #D5DAC8;background:#fff;border-radius:999px;padding:8px 0;font:600 .82rem Manrope,sans-serif;cursor:pointer;color:#161B14}
-.pay{display:flex;gap:8px}.pay button{flex:1;padding:9px;border-radius:10px;border:1.5px solid #D5DAC8;background:#fff;font:600 .85rem Manrope,sans-serif;cursor:pointer;color:#161B14}.pay button.on{border-color:#161B14;background:#EAF0DA}
-.btn{min-height:48px;border:0;border-radius:14px;background:var(--lime);color:#161B14;font:800 1rem Manrope,sans-serif;cursor:pointer;width:100%;flex:none}
-.btn.sec{background:#fff;border:1.5px solid #161B14}.btn.danger{background:#fff;color:#C0392B;border:1.5px solid #C0392B}.btn.sm{min-height:40px;width:auto;padding:0 14px;font-size:.85rem}
-.drv{display:flex;align-items:center;gap:10px;border:1.5px solid #D5DAC8;border-radius:14px;padding:9px;animation:in .35s ease both}
+.loc,.starb{border:0;background:none;color:var(--lime);font:800 .78rem Manrope,sans-serif;cursor:pointer;min-height:44px;min-width:44px;text-align:right;padding:0 4px}
+.starb{font-size:1.25rem;text-align:center}
+.sug{border:1px solid var(--line);border-radius:14px;overflow:hidden;background:var(--s2)}
+.sug button{display:block;width:100%;text-align:left;border:0;background:transparent;padding:12px;font:600 .9rem Manrope,sans-serif;cursor:pointer;min-height:48px;color:var(--tx);border-bottom:1px solid var(--line)}
+.favrow{display:flex;gap:8px;overflow-x:auto;padding-bottom:2px;flex:none}
+.fchip{flex:none;max-width:170px;overflow:hidden;text-overflow:ellipsis;white-space:nowrap;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:999px;padding:0 14px;min-height:44px;font:600 .82rem Manrope,sans-serif;cursor:pointer}
+.offer{display:flex;align-items:center;justify-content:space-between;border:1px solid #3A3A40;border-radius:16px;padding:6px 8px;background:var(--s2);flex:none}
+.offer b{font-size:1.7rem;font-weight:800;letter-spacing:-.02em}
+.step{width:48px;height:48px;border-radius:50%;border:0;background:var(--s3);font:800 1.4rem Manrope,sans-serif;cursor:pointer;color:var(--tx)}
+.quick{display:flex;gap:8px;flex:none}
+.chip{flex:1;border:1px solid var(--line);background:var(--s2);color:var(--tx);border-radius:999px;min-height:48px;font:600 .85rem Manrope,sans-serif;cursor:pointer}
+.btn{min-height:48px;border:0;border-radius:14px;background:var(--lime);color:#0B0B0C;font:800 1rem Manrope,sans-serif;cursor:pointer;width:100%;flex:none;letter-spacing:.01em}
+.btn:disabled{opacity:.35;cursor:not-allowed}
+.btn.sec{background:transparent;border:1px solid #3A3A40;color:var(--tx)}
+.btn.danger{background:transparent;color:var(--red);border:1px solid var(--red)}
+.btn.sm{min-height:48px;width:auto;padding:0 14px;font-size:.85rem;white-space:nowrap}
+.row{display:flex;gap:8px}.row .btn{flex:1;font-size:.92rem}
+.link{border:0;background:none;color:var(--lime);font:700 .85rem Manrope,sans-serif;text-decoration:underline;cursor:pointer;min-height:44px;text-align:left;padding:0}
+.tabs{display:flex;border-top:1px solid var(--line);margin:0 -16px;background:#0B0B0C}
+.tab{flex:1;border:0;background:none;color:var(--mute);font:700 .7rem Manrope,sans-serif;display:flex;flex-direction:column;align-items:center;justify-content:center;gap:2px;min-height:54px;cursor:pointer;letter-spacing:.03em}
+.tab svg{width:22px;height:22px}.tab.on{color:var(--lime)}
+.item{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--s2);animation:in .35s ease both}
+.item .i{flex:1;min-width:0;font-size:.82rem;color:var(--mute)}.item .i b{display:block;color:var(--tx);font-size:.95rem}
+.ico{width:42px;height:42px;border-radius:50%;background:var(--s3);color:var(--lime);display:grid;place-items:center;font-size:1.1rem;flex:none}
+.iconb{border:0;background:none;color:var(--mute);width:44px;height:44px;cursor:pointer;font-size:1rem}
+.hist{border:1px solid var(--line);border-radius:16px;padding:12px;background:var(--s2);display:flex;flex-direction:column;gap:6px;animation:in .35s ease both}
+.hist .top{display:flex;justify-content:space-between;font-size:.78rem;color:var(--mute)}.hist .top b{color:var(--tx);font-size:.95rem}
+.hist .ruta{font-weight:700;font-size:.9rem}.hist .ruta span{color:var(--mute);font-weight:600}
+.drv{display:flex;align-items:center;gap:10px;border:1px solid var(--line);border-radius:16px;padding:10px;background:var(--s2);animation:in .35s ease both}
 @keyframes in{from{opacity:0;transform:translateY(8px)}to{opacity:1}}
-.av{width:42px;height:42px;border-radius:50%;background:#2F5D0B;color:#fff;display:grid;place-items:center;font-weight:800;flex:none}
-.drv .i{flex:1;min-width:0;font-size:.82rem;color:#5B6455}.drv .i b{display:block;color:#161B14;font-size:.92rem}.price{font-weight:800;font-size:1.05rem}
-.bar{height:8px;border-radius:99px;background:#E4EBD6;overflow:hidden;flex:none}.bar i{display:block;height:100%;width:0;background:#2F5D0B}
+.av{width:44px;height:44px;border-radius:50%;background:var(--lime);color:#0B0B0C;display:grid;place-items:center;font-weight:800;flex:none}
+.drv .i{flex:1;min-width:0;font-size:.8rem;color:var(--mute)}.drv .i b{display:block;color:var(--tx);font-size:.92rem}.price{font-weight:800;font-size:1.05rem}
+.bar{height:6px;border-radius:99px;background:#26262A;overflow:hidden;flex:none}.bar i{display:block;height:100%;width:0;background:var(--lime)}
 .bar.go i{animation:fill 2.2s linear forwards}@keyframes fill{to{width:100%}}
-.muted{color:#5B6455;font-size:.85rem;margin:0}
-.stars{display:flex;gap:6px;justify-content:center}.stars button{border:0;background:none;font-size:2.1rem;cursor:pointer;color:#C9CFBC;min-width:44px;min-height:44px}.stars button.on{color:#E8B400}
-button:focus-visible,input:focus-visible{outline:3px solid #2F5D0B;outline-offset:2px}
-.notes{background:var(--panel);border:1px solid var(--line);border-radius:16px;padding:20px}.notes h2{margin:0 0 4px;font-size:1.15rem}.notes ul{padding-left:18px;margin:10px 0 0}.notes li{margin:7px 0}
-.tag{display:inline-block;font-weight:800;font-size:.78rem;background:var(--lime);color:#161B14;border-radius:6px;padding:2px 8px;margin-right:6px}
-.nav{display:flex;gap:8px;flex-wrap:wrap;margin-top:16px}.nav button,.tools button{border:1px solid var(--line);background:transparent;color:var(--ink);border-radius:999px;padding:8px 14px;font:600 .85rem Manrope,sans-serif;cursor:pointer;min-height:40px}
-.nav button.on{background:var(--ink);color:var(--bg);border-color:var(--ink)}.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
-@media(max-width:560px){.wrap{padding:0 0 32px;gap:16px}.phone{border:0;border-radius:0;height:auto;min-height:calc(100dvh - 10px);max-width:none}.wrap>div:last-child{padding:0 16px}}
+.stars{display:flex;gap:6px;justify-content:center}.stars button{border:0;background:none;font-size:2.2rem;cursor:pointer;color:#3A3A40;min-width:48px;min-height:48px}.stars button.on{color:var(--amb)}
+.sos{position:absolute;inset:0;background:rgba(0,0,0,.72);display:flex;align-items:flex-end;z-index:5}
+.sosp{width:100%;background:#141416;border-top:1px solid #3A3A40;border-radius:22px 22px 0 0;padding:18px 16px 16px;display:flex;flex-direction:column;gap:10px}
+button:focus-visible,input:focus-visible{outline:3px solid var(--lime);outline-offset:2px}
+.notes{background:var(--s1);border:1px solid var(--line);border-radius:18px;padding:20px}.notes h2{margin:0 0 4px;font-size:1.15rem}.notes ul{padding-left:18px;margin:10px 0 0}.notes li{margin:8px 0}
+.tag{display:inline-block;font-weight:800;font-size:.76rem;background:var(--lime);color:#0B0B0C;border-radius:6px;padding:2px 8px;margin-right:6px}
+.nav,.tools{display:flex;gap:8px;flex-wrap:wrap;margin-top:14px}
+.nav button,.tools button{border:1px solid var(--line);background:transparent;color:var(--tx);border-radius:999px;padding:8px 14px;font:600 .85rem Manrope,sans-serif;cursor:pointer;min-height:44px}
+.nav button.on{background:var(--tx);color:#0B0B0C;border-color:var(--tx)}
+@media(max-width:560px){.wrap{padding:0 0 32px;gap:16px}.phone{border:0;border-radius:0;height:auto;min-height:100dvh;max-width:none;box-shadow:none}.wrap>div:last-child{padding:0 16px}}
 body.web .wrap{grid-template-columns:minmax(0,1fr)}
-body.web .phone{max-width:900px;height:min(560px,calc(100dvh - 40px));min-height:480px;flex-direction:row;border-radius:18px;border-width:8px}
-body.web .map{flex:1;height:auto}body.web .sheet{flex:none;width:360px;margin-top:0;border-radius:0}
+body.web .phone{max-width:920px;height:min(580px,calc(100dvh - 40px));min-height:480px;flex-direction:row;border-radius:20px;border-width:8px}
+body.web .map{flex:1;height:auto}body.web .sheet{flex:none;width:370px;margin-top:0;border-radius:0;border-top:0;border-left:1px solid var(--line)}
 @media(max-width:700px){body.web .phone{flex-direction:column;height:auto}body.web .sheet{width:auto}body.web .map{flex:none;height:230px}}
-@media(prefers-reduced-motion:reduce){.drv,.bar.go i{animation:none!important}}
+@media(prefers-reduced-motion:reduce){.drv,.item,.hist,.bar.go i{animation:none!important}}
 </style>
 </head>
 <body>
 <div class="wrap">
   <div><div class="phone" id="phone" aria-label="Simulación de la app"></div></div>
   <div>
-    <h1>Así se vería la app</h1>
-    <p class="sub">Demo interactiva del caso InDriver. Toca la pantalla del teléfono para recorrer el viaje; a la derecha se explica qué principio de diseño se aplica en cada paso.</p>
+    <h1>Así se vería la app <span style="color:var(--lime)">· versión 2</span></h1>
+    <p class="sub">Demo interactiva del caso InDriver en modo negro. Toca la pantalla del teléfono para recorrer el viaje; aquí se explica qué principio de diseño se aplica en cada paso.</p>
     <div class="notes" id="notes" aria-live="polite"></div>
     <div class="nav" id="nav" role="group" aria-label="Ir a una pantalla"></div>
-    <div class="tools"><button id="theme">Cambiar a modo oscuro</button><button id="view">Ver como web (computadora)</button></div>
+    <div class="tools"><button id="low">Probar oferta baja</button><button id="view">Ver como web (computadora)</button></div>
   </div>
 </div>
 <script>
@@ -72,18 +94,21 @@ const $=s=>document.querySelector(s);
 const XS=[20,70,130,190,245,300,350],YS=[20,70,120,170,225];
 const PLACES={'Plaza de Armas':[70,170],'Mercado San Pedro':[190,170],'Terminal Terrestre':[300,170],'Saqsaywamán':[70,70],'Universidad Continental':[190,70],'Aeropuerto Velasco Astete':[300,70],'Mi ubicación actual':[70,170]};
 const pt=n=>PLACES[n]||[70,170];
-const S={screen:'pedir',offer:12,pay:'Efectivo',rating:0,t:null,from:'Plaza de Armas',to:'Aeropuerto Velasco Astete',ed:null,q:'',geo:'',d:0,drv:null};
+const S={screen:'pedir',offer:12,pay:'Efectivo',rating:0,t:null,from:'Plaza de Armas',to:'Aeropuerto Velasco Astete',ed:null,q:'',geo:'',d:0,drv:null,sos:false,sosMsg:'',pending:null};
 const drivers=[['Carlos R.','4.9','Toyota Yaris · ABC-123',3,0],['Luis M.','4.8','Kia Picanto · XYZ-456',5,1],['Rosa Q.','5.0','Hyundai i10 · QWE-789',2,2]];
-const COL=['#B7E81F','#FFFFFF','#F2B01E','#161B14','#B7E81F','#FFFFFF'];
-const CARS=[[70,120,1,0],[190,70,0,1],[245,170,-1,0],[130,20,0,1],[300,225,-1,0],[20,120,1,0]].map(([x,y,dx,dy],i)=>({x,y,dx,dy,v:15+Math.random()*9,col:COL[i]}));
-const esc=s=>s.replace(/"/g,'&quot;').replace(/</g,'&lt;');
-/* ---- movimiento de carritos por las calles ---- */
+const FAV=[{label:'Casa',place:'Mercado San Pedro'},{label:'Universidad',place:'Universidad Continental'},{label:'Aeropuerto',place:'Aeropuerto Velasco Astete'}];
+const HIST=[{when:'Hoy · 08:40',from:'Plaza de Armas',to:'Universidad Continental',drv:'Carlos R.',price:9,stars:5},{when:'Ayer · 19:15',from:'Mercado San Pedro',to:'Plaza de Armas',drv:'Rosa Q.',price:7,stars:4},{when:'08 dic · 06:30',from:'Terminal Terrestre',to:'Aeropuerto Velasco Astete',drv:'Luis M.',price:18,stars:5}];
+const COL=['#FFFFFF','#B7E81F','#F2B01E','#D9D9DE','#FFFFFF','#B7E81F','#F2B01E','#D9D9DE'];
+const CARS=[[70,120,1,0],[190,70,0,1],[245,170,-1,0],[130,20,0,1],[300,225,-1,0],[20,120,1,0],[350,70,0,1],[130,225,1,0]].map(([x,y,dx,dy],i)=>({x,y,dx,dy,v:15+Math.random()*9,col:COL[i]}));
+const esc=s=>String(s).replace(/"/g,'&quot;').replace(/</g,'&lt;');
+const isFav=()=>FAV.some(f=>f.place===S.to);
+/* ---- carritos ---- */
 function turn(c){const r=Math.random();if(r<.6)return;const h=!!c.dx,g=h?YS:XS,cur=h?c.y:c.x,up=r<.8?1:-1;if(up>0?cur>=g[g.length-1]:cur<=g[0])return;if(h){c.dy=up;c.dx=0}else{c.dx=up;c.dy=0}}
 function step(c,dt){let d=c.v*dt,n=0;while(d>0&&n++<20){const ax=c.dx?'x':'y',dir=c.dx||c.dy,g=ax==='x'?XS:YS,cur=c[ax];
  const nx=dir>0?g.find(v=>v>cur+1e-6):[...g].reverse().find(v=>v<cur-1e-6);
  if(nx===undefined){c.dx=-c.dx;c.dy=-c.dy;continue}
  const dist=Math.abs(nx-cur);if(d<dist){c[ax]+=dir*d;d=0}else{c[ax]=nx;d-=dist;turn(c)}}}
-function put(id,x,y,ang){const e=$('#car'+id);if(e){e.setAttribute('transform','translate('+x+' '+y+')');e.firstChild.setAttribute('transform','rotate('+ang+')')}}
+function put(id,x,y,a){const e=$('#car'+id);if(e){e.setAttribute('transform','translate('+x+' '+y+')');e.firstChild.setAttribute('transform','rotate('+a+')')}}
 const ang=c=>Math.atan2(c.dy,c.dx)*180/Math.PI;
 function along(p,t){const L=[];let T=0;for(let i=1;i<p.length;i++){const l=Math.hypot(p[i][0]-p[i-1][0],p[i][1]-p[i-1][1]);L.push(l);T+=l}
  let k=t*T;for(let i=0;i<L.length;i++){if(L[i]>0&&(k<=L[i]||i===L.length-1)){const f=Math.min(1,k/L[i]),a=p[i],b=p[i+1];return[a[0]+(b[0]-a[0])*f,a[1]+(b[1]-a[1])*f,Math.atan2(b[1]-a[1],b[0]-a[0])*180/Math.PI]}k-=L[i]}return[p[p.length-1][0],p[p.length-1][1],0]}
@@ -92,83 +117,104 @@ const leg2=()=>{const o=pt(S.from),d=pt(S.to);return[o,[d[0],o[1]],d]};
 function advance(dt){const D=S.drv;if(!D||S.screen!=='viaje')return;
  if(D.t<1)D.t=Math.min(1,D.t+dt/D.T);else if(D.phase===1){D.phase=2;D.t=0;D.T=14;D.pts=leg2()}
  const p=along(D.pts,D.t);put(D.i,p[0],p[1],p[2]);
- const dr=drivers[D.i],m=Math.max(1,Math.ceil((1-D.t)*dr[3])),e=$('#eta'),sb=$('#sub'),pb=$('#pb');
+ const dr=drivers[D.i],m=Math.max(1,Math.ceil((1-D.t)*dr[3])),e=$('#eta'),sb=$('#sub'),pb=$('#pb'),ch=$('#chg');
  if(e)e.textContent=D.phase===1?(D.t>.92?dr[0]+' está llegando':dr[0]+' llega en '+m+' min'):(D.t>=1?'Llegaste a tu destino':'En viaje · llegas en '+m+' min');
  if(sb)sb.textContent=D.phase===1?'El conductor va hacia tu ubicación':(D.t>=1?'Toca “Llegué a mi destino” para calificar':'Rumbo a '+S.to);
- if(pb)pb.style.width=((D.phase===1?D.t*.5:.5+D.t*.5)*100)+'%'}
+ if(pb)pb.style.width=((D.phase===1?D.t*.5:.5+D.t*.5)*100)+'%';
+ if(ch)ch.style.display=D.phase===1?'':'none'}
 let last=0;function tick(t){const dt=Math.min(.05,(t-last)/1000||0);last=t;
  CARS.forEach((c,i)=>{if(S.drv&&S.screen==='viaje'&&S.drv.i===i)return;step(c,dt);put(i,c.x,c.y,ang(c))});advance(dt);requestAnimationFrame(tick)}
-/* ---- mapa ---- */
+/* ---- mapa oscuro ---- */
 const roadsD=XS.map(x=>'M'+x+' -300V600').join('')+YS.map(y=>'M-400 '+y+'H800').join('');
-const parks='<g fill="#CFE3B0"><rect x="78" y="78" width="44" height="34" rx="6"/><rect x="198" y="128" width="40" height="34" rx="6"/><rect x="252" y="28" width="40" height="34" rx="6"/><rect x="28" y="178" width="34" height="38" rx="6"/></g>';
-function routeSvg(dashed){const o=pt(S.from),d=pt(S.to);return `<path d="M${o[0]} ${o[1]}H${d[0]}V${d[1]}" stroke="#161B14" stroke-width="5" fill="none" stroke-linejoin="round" stroke-linecap="round"${dashed?' stroke-dasharray="2 9"':''}/><circle cx="${o[0]}" cy="${o[1]}" r="8" fill="#B7E81F" stroke="#161B14" stroke-width="3"/><rect x="${d[0]-8}" y="${d[1]-8}" width="16" height="16" fill="#161B14"/>`}
-const ring=(o,r,dur,b)=>`<circle cx="${o[0]}" cy="${o[1]}" r="6" fill="none" stroke="#2F5D0B" stroke-width="2"><animate attributeName="r" from="6" to="${r}" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" from=".8" to="0" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/></circle>`;
-function carSvg(i,tag){const c=CARS[i];return `<g id="car${i}"><g transform="scale(1.5)"><rect x="-8" y="-4.3" width="16" height="8.6" rx="2.8" fill="${c.col}" stroke="#161B14" stroke-width="1.1"/><rect x="-1" y="-3.1" width="5.5" height="6.2" rx="1.2" fill="#161B14" opacity=".35"/><rect x="6.2" y="-3.2" width="1.4" height="1.5" fill="#fff"/><rect x="6.2" y="1.7" width="1.4" height="1.5" fill="#fff"/></g>${tag?`<text y="-12" text-anchor="middle" font-size="8" font-weight="800" fill="#161B14" stroke="#fff" stroke-width="2.4" paint-order="stroke">${tag}</text>`:''}</g>`}
-function mapHtml(mode){const o=pt(S.from);let s=`<svg viewBox="0 0 372 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${roadsD}" stroke="#fff" stroke-width="11" fill="none"/>${parks}`;
+const parks='<g fill="#16221A"><rect x="78" y="78" width="44" height="34" rx="6"/><rect x="198" y="128" width="40" height="34" rx="6"/><rect x="252" y="28" width="40" height="34" rx="6"/><rect x="28" y="178" width="34" height="38" rx="6"/></g>';
+const halo='stroke="#0B0B0C" stroke-width="3" paint-order="stroke"';
+function routeSvg(dashed){const o=pt(S.from),d=pt(S.to);return `<path d="M${o[0]} ${o[1]}H${d[0]}V${d[1]}" stroke="#B7E81F" stroke-width="4.5" fill="none" stroke-linejoin="round" stroke-linecap="round"${dashed?' stroke-dasharray="2 9"':''}/><circle cx="${o[0]}" cy="${o[1]}" r="8" fill="#B7E81F" stroke="#0B0B0C" stroke-width="3"/><rect x="${d[0]-8}" y="${d[1]-8}" width="16" height="16" fill="#fff" stroke="#0B0B0C" stroke-width="2.5"/><text x="${o[0]}" y="${o[1]+19}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#fff" ${halo}>${S.from===S.to?'':S.from.replace('Mi ubicación actual','Tú')}</text><text x="${d[0]}" y="${d[1]-12}" text-anchor="middle" font-size="8.5" font-weight="800" fill="#B7E81F" ${halo}>${S.to}</text>`}
+const ring=(o,r,dur,b)=>`<circle cx="${o[0]}" cy="${o[1]}" r="6" fill="none" stroke="#B7E81F" stroke-width="2"><animate attributeName="r" from="6" to="${r}" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/><animate attributeName="opacity" from=".85" to="0" dur="${dur}s" begin="${b}s" repeatCount="indefinite"/></circle>`;
+function carSvg(i,tag){const c=CARS[i];return `<g id="car${i}"><g><g transform="scale(2)"><rect x="-8" y="-4.3" width="16" height="8.6" rx="2.8" fill="${c.col}" stroke="#000" stroke-width="1"/><rect x="-1" y="-3.1" width="5.5" height="6.2" rx="1.2" fill="#000" opacity=".45"/><rect x="6.2" y="-3.2" width="1.4" height="1.5" fill="#FFF3B0"/><rect x="6.2" y="1.7" width="1.4" height="1.5" fill="#FFF3B0"/></g></g>${tag?`<text y="-16" text-anchor="middle" font-size="9" font-weight="800" fill="#fff" ${halo}>${tag}</text>`:''}</g>`}
+function mapHtml(mode){const o=pt(S.from);let s=`<svg viewBox="0 0 372 250" preserveAspectRatio="xMidYMid meet" aria-hidden="true"><path d="${roadsD}" stroke="#25272B" stroke-width="13" fill="none"/>${parks}`;
  if(mode!=='fin')s+=routeSvg(mode==='pedir');
- if(mode==='viaje')s+=`<path d="${leg1().map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('')}" stroke="#2F5D0B" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>`;
+ if(mode==='viaje')s+=`<path d="${leg1().map((p,i)=>(i?'L':'M')+p[0]+' '+p[1]).join('')}" stroke="#7FA318" stroke-width="3" stroke-dasharray="1 7" stroke-linecap="round" fill="none"/>`;
  if(mode==='pedir')s+=ring(o,26,2.4,0);
  if(mode==='buscando')s+=ring(o,110,2.2,0)+ring(o,110,2.2,1.1);
  CARS.forEach((c,i)=>{s+=carSvg(i,mode==='ofertas'&&i<3?drivers[i][0].split(' ')[0]:'')});
  s+='</svg>';
- const chip=mode==='pedir'||mode==='buscando'?'<span class="mapchip">● 6 conductores cerca</span>':mode==='ofertas'?'<span class="mapchip">● Respondieron 3 conductores</span>':'';
+ const chip=mode==='pedir'||mode==='buscando'?'<span class="mapchip">● 8 conductores cerca</span>':mode==='ofertas'?'<span class="mapchip">● Respondieron 3 conductores</span>':'';
  return `<div class="map">${s}${chip}</div>`}
-/* ---- campos con búsqueda ---- */
-function fields(){const row=(k,dot,ph)=>`<div class="fld"><span class="dot" style="${dot}"></span><input id="in-${k}" data-f="${k}" value="${esc(S.ed===k?S.q:S[k])}" placeholder="${ph}" aria-label="${ph}" autocomplete="off">${k==='from'?'<button class="loc" data-a="geo">Usar mi ubicación</button>':''}</div>`;
+/* ---- componentes ---- */
+const IC={pedir:'<svg viewBox="0 0 24 24"><path d="M12 2a7 7 0 0 0-7 7c0 5 7 13 7 13s7-8 7-13a7 7 0 0 0-7-7zm0 9.5A2.5 2.5 0 1 1 12 6.5a2.5 2.5 0 0 1 0 5z" fill="currentColor"/></svg>',favs:'<svg viewBox="0 0 24 24"><path d="M12 2l3.1 6.3 6.9 1-5 4.9 1.2 6.8L12 17.8 5.8 21l1.2-6.8-5-4.9 6.9-1z" fill="currentColor"/></svg>',hist:'<svg viewBox="0 0 24 24"><circle cx="12" cy="12" r="9" fill="none" stroke="currentColor" stroke-width="2"/><path d="M12 7v5l3 2" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round"/></svg>',shield:'<svg viewBox="0 0 24 24" width="18" height="18" style="vertical-align:-3px"><path d="M12 2l8 3v6c0 5-3.5 9-8 11-4.5-2-8-6-8-11V5z" fill="none" stroke="currentColor" stroke-width="2"/></svg>'};
+const tabs=a=>`<div class="tabs">${[['pedir','Viaje'],['favs','Favoritos'],['hist','Historial']].map(([k,t])=>`<button class="tab ${k===a?'on':''}" data-a="tab" data-v="${k}">${IC[k]}${t}</button>`).join('')}</div>`;
+function fields(){const row=(k,dot,ph,extra)=>`<div class="fld"><span class="dot" style="${dot}"></span><input id="in-${k}" data-f="${k}" value="${esc(S.ed===k?S.q:S[k])}" placeholder="${ph}" aria-label="${ph}" autocomplete="off">${extra}</div>`;
  const sug=()=>{const l=Object.keys(PLACES).filter(n=>n!=='Mi ubicación actual'&&n.toLowerCase().includes(S.q.toLowerCase()));return `<div class="sug">${l.length?l.map(n=>`<button data-a="pick" data-v="${n}">${n}</button>`).join(''):'<button disabled>Sin resultados. Prueba con otro nombre.</button>'}</div>`};
- return row('from','background:#B7E81F;border:2px solid #161B14','¿Desde dónde sales?')+(S.ed==='from'?sug():'')+row('to','background:#161B14','¿A dónde vas?')+(S.ed==='to'?sug():'')+(S.geo?`<p class="muted">${S.geo}</p>`:'')}
+ return row('from','background:#B7E81F','¿Desde dónde sales?','<button class="loc" data-a="geo">Usar mi ubicación</button>')+(S.ed==='from'?sug():'')+row('to','background:#fff','¿A dónde vas?',`<button class="starb" data-a="favtoggle" aria-label="${isFav()?'Quitar de favoritos':'Guardar en favoritos'}">${isFav()?'★':'☆'}</button>`)+(S.ed==='to'?sug():'')+(S.geo?`<p class="muted">${S.geo}</p>`:'')}
+const stars=n=>'★'.repeat(n)+'☆'.repeat(5-n);
+function sosHtml(){return `<div class="sos"><div class="sosp"><h2>${IC.shield} Seguridad</h2><p class="muted">Ayuda rápida durante el viaje.</p><button class="btn sec" data-a="share">Compartir mi viaje</button><button class="btn danger" data-a="call">Llamar a la policía (105)</button>${S.sosMsg?`<p class="warn">${S.sosMsg}</p>`:''}<button class="link" data-a="sosclose">Cerrar</button></div></div>`}
 /* ---- pantallas ---- */
 const NOTES={
-pedir:['Solicitar viaje',[['Jerarquía','La oferta es lo más grande de la pantalla: es la decisión clave del pasajero.'],['Visibilidad del estado','Los carritos se mueven en el mapa: el pasajero ve que hay conductores cerca.'],['Reconocer antes que recordar','Montos rápidos (+1, +2) y búsqueda de lugares que autocompleta.'],['Zona del pulgar','El botón principal va abajo, donde llega una sola mano.']]],
+pedir:['Solicitar viaje',[['Jerarquía','La oferta es lo más grande: es la decisión clave del pasajero.'],['Reconocer antes que recordar','Chips de favoritos, autocompletado y “Usar mi ubicación”: casi no hace falta escribir.'],['Prevención de errores','Si origen y destino son iguales, la app avisa y bloquea el botón.'],['Visibilidad del estado','Los carritos se mueven: se ve que hay conductores cerca.']]],
+favs:['Favoritos',[['Reconocer antes que recordar','Los lugares de siempre están a un toque; se guardan con la estrella del destino.'],['Control del usuario','Se pueden quitar de la lista en cualquier momento.']]],
+hist:['Historial de viajes',[['Flexibilidad y eficiencia','“Repetir viaje” copia ruta y precio de un viaje anterior en un toque.'],['Consistencia','Mismas tarjetas, colores y botones que en el resto de la app.']]],
 buscando:['Buscando conductores',[['Visibilidad del estado','El radar y la barra muestran que el sistema está trabajando.'],['Control del usuario','Puede cancelar la búsqueda en cualquier momento.']]],
-ofertas:['Ofertas de conductores',[['Proximidad','Nombre, calificación, auto, tiempo y precio van juntos en una tarjeta.'],['Contraste','“Aceptar” es verde sólido; lo demás tiene poco peso visual.'],['Relación mapa y lista','Los nombres sobre los carritos conectan cada oferta con su conductor.']]],
-viaje:['Viaje en curso',[['Visibilidad del estado','El carrito del conductor se acerca por la ruta y el tiempo baja solo.'],['Color con significado','Verde para progreso; rojo solo para cancelar y separado.'],['Prevención de errores','Cancelar pide confirmar antes de actuar.']]],
-fin:['Calificación',[['Retroalimentación','Cierra el ciclo: el pasajero califica y la app confirma que terminó.'],['Consistencia','Mismos botones, colores y tipografía que en todas las pantallas.']]]};
-const ORDER=['pedir','buscando','ofertas','viaje','fin'];
-function go(s){clearTimeout(S.t);S.screen=s;render()}
+ofertas:['Ofertas de conductores',[['Proximidad','Nombre, calificación, auto y tiempo van juntos en una tarjeta.'],['Claridad','El botón dice exactamente qué se acepta: “Aceptar S/ 12”.'],['Mapa y lista conectados','El nombre sobre cada carrito coincide con su oferta.']]],
+viaje:['Viaje en curso',[['Visibilidad del estado','El carrito del conductor avanza por la ruta y el tiempo baja solo.'],['Ayuda y seguridad','El botón “Seguridad” siempre está a la vista: compartir viaje y llamar al 105.'],['Control del usuario','Mientras el conductor llega, se puede elegir otro.']]],
+fin:['Calificación',[['Retroalimentación','Cierra el ciclo: el pasajero califica y el viaje queda en el historial.'],['Consistencia','Mismos botones, colores y tipografía en todas las pantallas.']]]};
+const ORDER=[['pedir','Solicitar viaje'],['favs','Favoritos'],['hist','Historial'],['buscando','Buscando'],['ofertas','Ofertas'],['viaje','Viaje en curso'],['fin','Calificación']];
+function go(s){clearTimeout(S.t);S.screen=s;S.sos=false;S.sosMsg='';render()}
 function render(){const p=$('#phone'),s=S.screen;let h='';
- if(s==='pedir')h=mapHtml('pedir')+`<div class="sheet"><h2>Pide tu viaje</h2>${fields()}
+ if(s==='pedir'){const same=S.from===S.to;h=mapHtml('pedir')+`<div class="sheet pedir"><h2>Pide tu viaje</h2>${fields()}${same?'<p class="warn">El origen y el destino son iguales. Cambia uno para continuar.</p>':''}
+ <div class="favrow">${FAV.map(f=>`<button class="fchip" data-a="usefav" data-v="${f.place}">★ ${f.label}</button>`).join('')}</div>
  <div class="offer"><button class="step" data-a="minus" aria-label="Bajar oferta">−</button><div style="text-align:center"><span class="muted">Tu oferta</span><br><b>S/ ${S.offer.toFixed(2)}</b></div><button class="step" data-a="plus" aria-label="Subir oferta">+</button></div>
- <div class="quick"><button class="chip" data-a="add1">+ S/ 1</button><button class="chip" data-a="add2">+ S/ 2</button><button class="chip" data-a="low">Probar oferta baja</button></div>
- <div class="pay"><button class="${S.pay==='Efectivo'?'on':''}" data-a="pay" data-v="Efectivo">Efectivo</button><button class="${S.pay==='En línea'?'on':''}" data-a="pay" data-v="En línea">En línea</button></div>
- <div class="foot"><button class="btn" data-a="find">Buscar conductor</button></div></div>`;
- if(s==='buscando')h=mapHtml('buscando')+`<div class="sheet"><h2>Buscando conductores…</h2><p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} ya llegó a los conductores cercanos.</p><div class="bar go"><i></i></div><div class="foot"><button class="btn sec" data-a="back">Cancelar búsqueda</button></div></div>`;
- if(s==='ofertas'){const ok=S.offer>=8;h=mapHtml('ofertas')+`<div class="sheet"><h2>${ok?'3 conductores respondieron':'Sin respuestas todavía'}</h2>`+(ok?drivers.map((d,i)=>`<div class="drv" style="animation-delay:${i*.25}s"><div class="av">${d[0][0]}</div><div class="i"><b>${d[0]} · ${d[1]} ★</b>${d[2]}<br>llega en ${d[3]} min</div><div class="price">S/ ${(S.offer+d[4]).toFixed(0)}</div><button class="btn sm" data-a="accept" data-i="${i}">Aceptar</button></div>`).join(''):`<p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} es baja para esta ruta. Sube la oferta para recibir respuestas más rápido.</p><button class="btn" data-a="raise">Subir a S/ 12.00</button>`)+`<div class="foot"><button class="btn sec" data-a="back">Cambiar mi oferta</button></div></div>`}
+ <div class="quick"><button class="chip" data-a="add1">+ S/ 1</button><button class="chip" data-a="add2">+ S/ 2</button><button class="chip" data-a="paytoggle">Pago: ${S.pay}</button></div>
+ <div class="foot"><button class="btn" data-a="find" ${same?'disabled':''}>Buscar conductor</button>${tabs('pedir')}</div></div>`}
+ if(s==='favs')h=`<div class="page"><h2>Favoritos</h2><p class="muted">Tus lugares guardados. Toca “Ir” para pedir un viaje hacia allí.</p>${FAV.length?FAV.map((f,i)=>`<div class="item" style="animation-delay:${i*.08}s"><div class="ico">★</div><div class="i"><b>${esc(f.label)}</b>${f.place}</div><button class="btn sm" data-a="gofav" data-i="${i}">Ir</button><button class="iconb" data-a="delfav" data-i="${i}" aria-label="Quitar de favoritos">✕</button></div>`).join(''):'<p class="muted">Aún no tienes favoritos. En “Viaje”, toca la estrella junto al destino para guardarlo.</p>'}<div class="foot">${tabs('favs')}</div></div>`;
+ if(s==='hist')h=`<div class="page"><h2>Historial de viajes</h2><p class="muted">Tus viajes anteriores. Puedes repetir cualquiera con un toque.</p>${HIST.map((t,i)=>`<div class="hist" style="animation-delay:${i*.08}s"><div class="top"><span>${t.when}</span><b>S/ ${t.price}</b></div><div class="ruta">${t.from} <span>→</span> ${t.to}</div><div class="top"><span>${t.drv}</span><span style="color:var(--amb)">${stars(t.stars)}</span></div><button class="btn sec" data-a="repeat" data-i="${i}">Repetir viaje</button></div>`).join('')}<div class="foot">${tabs('hist')}</div></div>`;
+ if(s==='buscando')h=mapHtml('buscando')+`<div class="sheet"><h2>Buscando conductores…</h2><p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} ya llegó a los conductores cercanos.</p><div class="bar go"><i></i></div><div class="foot" style="padding-bottom:14px"><button class="btn sec" data-a="back">Cancelar búsqueda</button></div></div>`;
+ if(s==='ofertas'){const ok=S.offer>=8;h=mapHtml('ofertas')+`<div class="sheet"><h2>${ok?'3 conductores respondieron':'Sin respuestas todavía'}</h2>`+(ok?drivers.map((d,i)=>`<div class="drv" style="animation-delay:${i*.25}s"><div class="av">${d[0][0]}</div><div class="i"><b>${d[0]} · ${d[1]} ★</b>${d[2]}<br>llega en ${d[3]} min</div><button class="btn sm" data-a="accept" data-i="${i}">Aceptar S/ ${(S.offer+d[4]).toFixed(0)}</button></div>`).join(''):`<p class="muted">Tu oferta de S/ ${S.offer.toFixed(2)} es baja para esta ruta. Sube la oferta para recibir respuestas más rápido.</p><button class="btn" data-a="raise">Subir a S/ 12.00</button>`)+`<div class="foot" style="padding-bottom:14px"><button class="btn sec" data-a="back">Cambiar mi oferta</button></div></div>`}
  if(s==='viaje'){const d=drivers[S.d];h=mapHtml('viaje')+`<div class="sheet"><h2 id="eta">${d[0]} llega en ${d[3]} min</h2><p class="muted" id="sub">El conductor va hacia tu ubicación</p>
  <div class="drv" style="animation:none"><div class="av">${d[0][0]}</div><div class="i"><b>${d[0]} · ${d[1]} ★</b>${d[2]}</div><div class="price">S/ ${(S.offer+d[4]).toFixed(0)}</div></div>
- <p class="muted">Pago: ${S.pay} · ${S.from} a ${S.to}</p><div class="bar"><i id="pb"></i></div>
- <div class="foot"><button class="btn" data-a="done">Llegué a mi destino</button><button class="btn danger" data-a="cancel">Cancelar viaje</button></div></div>`}
- if(s==='fin')h=mapHtml('fin')+`<div class="sheet" style="text-align:center"><h2>Viaje terminado</h2><p class="muted">¿Cómo estuvo tu viaje con ${drivers[S.d][0]}?</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" class="${n<=S.rating?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</div><p class="muted">${S.rating?'Gracias por calificar.':'Toca una estrella.'}</p><div class="foot"><button class="btn" data-a="restart">Pedir otro viaje</button></div></div>`;
- p.innerHTML=h;CARS.forEach((c,i)=>put(i,c.x,c.y,ang(c)));
+ <p class="muted">Pago: ${S.pay} · ${S.from} a ${S.to}</p><div class="bar"><i id="pb"></i></div><button class="link" id="chg" data-a="change">Elegir otro conductor</button>
+ <div class="foot" style="padding-bottom:14px"><button class="btn" data-a="done">Llegué a mi destino</button><div class="row"><button class="btn sec" data-a="sos">${IC.shield} Seguridad</button><button class="btn danger" data-a="cancel">Cancelar viaje</button></div></div></div>`}
+ if(s==='fin')h=mapHtml('fin')+`<div class="sheet" style="text-align:center"><h2>Viaje terminado</h2><p class="muted">¿Cómo estuvo tu viaje con ${drivers[S.d][0]}?</p><div class="stars">${[1,2,3,4,5].map(n=>`<button data-a="star" data-v="${n}" class="${n<=S.rating?'on':''}" aria-label="${n} estrellas">★</button>`).join('')}</div><p class="muted">${S.rating?'Gracias por calificar. Tu viaje ya está en el historial.':'Toca una estrella.'}</p><div class="foot" style="padding-bottom:14px"><button class="btn" data-a="restart">Pedir otro viaje</button></div></div>`;
+ p.innerHTML=h+(S.sos&&s==='viaje'?sosHtml():'');CARS.forEach((c,i)=>put(i,c.x,c.y,ang(c)));
  if(s==='buscando')S.t=setTimeout(()=>go('ofertas'),2400);
  notes()}
 function notes(){const n=NOTES[S.screen];
  $('#notes').innerHTML=`<h2>${n[0]}</h2><p class="sub" style="margin:0">Principios aplicados en esta pantalla</p><ul>${n[1].map(x=>`<li><span class="tag">${x[0]}</span>${x[1]}</li>`).join('')}</ul>`;
- $('#nav').innerHTML=ORDER.map(k=>`<button class="${k===S.screen?'on':''}" data-go="${k}">${NOTES[k][0]}</button>`).join('')}
+ $('#nav').innerHTML=ORDER.map(([k,t])=>`<button class="${k===S.screen?'on':''}" data-go="${k}">${t}</button>`).join('')}
+const startDrv=()=>{S.drv={i:S.d,phase:1,t:0,T:12+2*S.d,pts:leg1()}};
 document.addEventListener('click',e=>{
- const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='viaje'&&!S.drv)S.drv={i:S.d,phase:1,t:0,T:12+2*S.d,pts:leg1()};go(g.dataset.go);return}
- const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a;
+ const g=e.target.closest('[data-go]');if(g){if(g.dataset.go==='viaje'&&!S.drv)startDrv();go(g.dataset.go);return}
+ const b=e.target.closest('[data-a]');if(!b)return;const a=b.dataset.a,i=+b.dataset.i;
  if(a==='minus'){S.offer=Math.max(3,S.offer-1);render()}
  else if(a==='plus'||a==='add1'){S.offer=Math.min(40,S.offer+1);render()}
  else if(a==='add2'){S.offer=Math.min(40,S.offer+2);render()}
- else if(a==='low'){S.offer=5;render()}
- else if(a==='pay'){S.pay=b.dataset.v;render()}
+ else if(a==='paytoggle'){S.pay=S.pay==='Efectivo'?'En línea':'Efectivo';render()}
+ else if(a==='tab')go(b.dataset.v);
  else if(a==='find'){S.ed=null;go('buscando')}
  else if(a==='pick'){S[S.ed]=b.dataset.v;S.ed=null;S.q='';render()}
+ else if(a==='usefav'){S.to=b.dataset.v;S.ed=null;render()}
+ else if(a==='favtoggle'){if(isFav()){for(let k=FAV.length-1;k>=0;k--)if(FAV[k].place===S.to)FAV.splice(k,1)}else FAV.push({label:S.to,place:S.to});S.ed=null;render()}
+ else if(a==='gofav'){S.to=FAV[i].place;go('pedir')}
+ else if(a==='delfav'){FAV.splice(i,1);render()}
+ else if(a==='repeat'){const t=HIST[i];S.from=t.from;S.to=t.to;S.offer=Math.max(3,Math.min(40,t.price));go('pedir')}
  else if(a==='geo'){S.geo='Buscando tu ubicación…';render();
   const fb=m=>{S.from='Plaza de Armas';S.ed=null;S.geo=m;render()};
   if(navigator.geolocation)navigator.geolocation.getCurrentPosition(p=>{S.from='Mi ubicación actual';S.ed=null;S.geo='Ubicación detectada ('+p.coords.latitude.toFixed(4)+', '+p.coords.longitude.toFixed(4)+'). Se muestra sobre el mapa de ejemplo.';render()},()=>fb('No se pudo acceder a tu ubicación. Se usa Plaza de Armas como ejemplo.'),{timeout:6000});else fb('Este dispositivo no permite ubicación. Se usa Plaza de Armas.')}
  else if(a==='back')go('pedir');
  else if(a==='raise'){S.offer=12;go('buscando')}
- else if(a==='accept'){S.d=+b.dataset.i;S.drv={i:S.d,phase:1,t:0,T:12+2*S.d,pts:leg1()};go('viaje')}
+ else if(a==='accept'){S.d=i;startDrv();go('viaje')}
+ else if(a==='change'){S.drv=null;go('ofertas')}
+ else if(a==='sos'){S.sos=true;render()}
+ else if(a==='sosclose'){S.sos=false;S.sosMsg='';render()}
+ else if(a==='share'){S.sosMsg='Demo: en la app real se enviaría el enlace del viaje a tu contacto de confianza.';render()}
+ else if(a==='call'){S.sosMsg='Demo: en la app real aquí se marcaría el 105.';render()}
  else if(a==='cancel'){if(!S.cc){S.cc=1;b.textContent='Toca otra vez para confirmar';setTimeout(()=>{S.cc=0;if(b.isConnected)b.textContent='Cancelar viaje'},3000)}else{S.cc=0;S.drv=null;go('pedir')}}
- else if(a==='done'){S.drv=null;go('fin')}
- else if(a==='star'){S.rating=+b.dataset.v;render()}
- else if(a==='restart'){S.rating=0;S.drv=null;go('pedir')}});
+ else if(a==='done'){const d=drivers[S.d];S.pending={when:'Ahora · '+new Date().toTimeString().slice(0,5),from:S.from,to:S.to,drv:d[0],price:S.offer+d[4],stars:0};S.drv=null;go('fin')}
+ else if(a==='star'){S.rating=i||+b.dataset.v;if(S.pending)S.pending.stars=S.rating;render()}
+ else if(a==='restart'){if(S.pending){HIST.unshift(S.pending);S.pending=null}S.rating=0;S.drv=null;go('pedir')}});
 document.addEventListener('input',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k)return;S.ed=k;S.q=e.target.value;render();const i=$('#in-'+k);i.focus();i.setSelectionRange(i.value.length,i.value.length)});
 document.addEventListener('focusin',e=>{const k=e.target.dataset&&e.target.dataset.f;if(!k||S.ed===k)return;S.ed=k;S.q='';render();$('#in-'+k).focus()});
 $('#view').onclick=()=>{const w=document.body.classList.toggle('web');$('#view').textContent=w?'Ver como celular':'Ver como web (computadora)'};
-$('#theme').onclick=()=>{const r=document.documentElement,d=getComputedStyle(r).getPropertyValue('--bg').trim()==='#10140E';r.dataset.theme=d?'light':'dark';$('#theme').textContent=d?'Cambiar a modo oscuro':'Cambiar a modo claro'};
+$('#low').onclick=()=>{S.offer=5;go('pedir')};
 render();requestAnimationFrame(tick);
 </script>
 </body>
